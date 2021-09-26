@@ -1,13 +1,13 @@
 ---
 layout:     post
-title:      蚌埠南站
-subtitle:   System Design
+title:      Old System Design Knowledge
+subtitle:   Old System Design Knowledge
 date:       2019-01-27
 author:     wangby511
 header-img: img/post-bg-xbly2.jpg
 catalog: true
 tags:
-    - PERSONAL
+    - System Design
 ---
 
 
