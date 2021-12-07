@@ -73,21 +73,52 @@ Schema: In SQL, each record conforms to a fixed schema, meaning the columns must
 
 The vast majority of relational databases are ACID(Atomicity, Consistency, Isolation, Durability) compliant. Most of the NoSQL solutions sacrifice ACID compliance for performance and scalability.
 
+#### Storage
+
+SQL: store data in tables.
+NoSQL: have different data storage models.
+
+#### Schema
+
+SQL: Each record conforms to a fixed schema.Schema can be altered, but it requires modifying the whole database.
+NoSQL: Schemas are dynamic.
+
+#### Querying
+
+SQL: Use SQL (structured query language) for defining and manipulating the data.
+NoSQL: Queries are focused on a collection of documents. UnQL (unstructured query language). Different databases have different syntax.
+
+#### Scalability
+
+SQL: Vertically scalable (by increasing the horsepower: memory, CPU, etc) and expensive. Horizontally scalable (across multiple servers); but it can be challenging and time-consuming.
+NoSQL: Horizontablly scalable (by adding more servers) and cheap.
+
+#### ACID
+
+Atomicity, consistency, isolation, durability
+
+SQL: ACID compliant. Data reliability. Gurantee of transactions
+NoSQL: Most sacrifice ACID compliance for performance and scalability.
+
 ### Reasons to choose each
 
 #### SQL
 
-Need ACID.
+ACID compliant: data reliability and safe guarantee.
 
-Data is structured and unchanging in the long term.
+Predefined schema: Data is structured and unchanging in the long term.
+
+In most common situations, SQL databases only support vertically scalable.
 
 #### NoSQL database
 
-Undecided structure/Require making frequent updates to the data structure.
+Undecided structure/Require making frequent updates to the data structure. Data has little or no structure.
 
-Rapid development.
+Rapid development: Frequent updates to the data structure.
 
-Need Cloud-based storage / spread across multiple servers to scale up.
+Need Cloud-based storage / spread across multiple servers to scale up (horizontally scalable). (Make the most of cloud computing and storage. Cloud-based storage requires data to be easily spread across multiple servers to scale up.)
+
+Types: Key-Value Stores, Document Databases (like MongoDB), Wide-Column Databases (like Cassandra and HBase) and Graph Databases.
 
 ## Cache Consistency
 
@@ -160,7 +191,95 @@ Need clock synchronization. Like 1636231966771 in millis (See https://currentmil
 
 (17CF7067033)HEX
 
-### Reference
+## Bloom Filter
+
+It can quickly find if an element might be present in a set.
+
+An empty Bloom filter is a bit-array of m bits, all set to 0. There are also k different hash functions, each of which maps a set element to one of the m bit positions.
+
+To add an element, feed it to the hash functions to get k bit positions, and set the bits at these positions to 1.
+
+To test if an element is in the set, feed it to the hash functions to get k bit positions.If any of the bits at these positions is 0, the element is definitely not in the set. If all are 1, then the element may be in the set.
+
+## Quorum
+
+In a distributed environment, a quorum is the minimum number of servers on which a distributed operation (read or write) needs to be performed successfully before declaring the operation’s overall success.
+
+N = nodes in the quorum group, W = minimum write nodes, R = minimum read nodes
+
+R + W > N : This can gurantee strong consistency.
+
+The higher the R or W value, the higher consistency but the less availability.
+
+R = 1, W = N might be suitable for read more frequent than write system.
+
+## Leader-Follower
+
+This leader becomes responsible for data replication and can act as the central point for all coordination. The followers only accept writes from the leader and serve as a backup. In case the leader fails, one of the followers can become the leader. In some cases, the follower can serve read requests for load balancing.
+
+The leader can check each followers' availability and functioning by sending heart beats.
+
+## Redundancy
+
+Redundancy: duplication of critical data or services with the intention of increased reliability of the system.
+
+Server failover: Remove single points of failure and provide backup node/machine (e.g. server failover).
+
+## Long-polling && Websocket
+
+Long-polling : There is an expectation that the server may not respond immediately. It is sometimes referred to as a “Hanging GET”.
+
+Websocket : Full duplex. The server and client can exchange data in both directions at any time.
+
+## CDN
+
+A CDN is a system of globally distributed servers that deliver web content to a user based on the geographic locations of the user, the origin of the web page and a content delivery server. CDNs replicate content in multiple places. User can get the content from the nearest CDN.
+
+## Load Balancing (LB)
+
+### locations
+
+Between user and web server
+
+Between web servers and an internal platform layer (application servers, cache servers)
+
+Between internal platform layer and database
+
+### Algorithms
+
+Round robin (distributed equally)
+
+Weighted round robin
+
+(More intelligent: also take traffic/load/server status as consideration by periodically querying backend server and then adjusts their traffic volumes.)
+
+Least connection
+
+Least response time
+
+Least bandwidth
+
+## Memcached
+
+Memcached is an in-memory key-value store for small chunks of arbitrary data (strings, objects) from results of database calls, API calls, or page rendering.
+
+Memcached supports a key of only 250 bytes and values are capped at 1MB by default. Memcached only stores data as strings.
+
+Memcached is, by design, very simple to set up and use. If you had an extremely simple application on only a few servers, and only required simple string interpretation for your application.
+
+When you restart memcached your data is gone.
+
+Memcached is multithreaded.
+
+## Redis
+
+Redis is an in-memory data structure store that offers a rich set of features. It is useful as a cache, database, message broker, and queue.
+
+Redis supports data structures like list, set, hash and can store values of up to 512MB in size. So Redis is good at doing key => SOME_OBJECT.
+
+Redis has lots of great features and is very fast, but limited to one core.
+
+## Reference
 
 [1] https://mwhittaker.github.io/blog/an_illustrated_proof_of_the_cap_theorem/
 
@@ -176,3 +295,9 @@ HowItWorks.ReadConsistency.html
 [6] Book "System Design Interview". Alex Xu. Chapter 6. Design a key-value store
 
 [7] Book "System Design Interview". Alex Xu. Chapter 7. Design a unique id generator in distributed systems
+
+[8] https://github.com/Jeevan-kumar-Raj/Grokking-System-Design/tree/master/basics
+
+[9] https://www.instaclustr.com/blog/redis-vs-memcached/
+
+[10] https://stackoverflow.com/questions/10558465/memcached-vs-redis
