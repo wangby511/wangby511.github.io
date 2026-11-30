@@ -9,7 +9,6 @@
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <a class="navbar-brand" href="{{ site.baseurl }}/">{{ site.title }}</a>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -17,13 +16,38 @@
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
                     <li>
-                        <a href="{{ site.baseurl }}/">Home</a>
+                        <a href="{{ site.baseurl }}/about/">Home</a>
                     </li>
-                    {% for page in site.pages %}{% if page.title %}
                     <li>
-                        <a href="{{ page.url | prepend: site.baseurl }}">{{ page.title }}</a>
+                        <a href="{{ site.baseurl }}/blogs/">Blogs</a>
                     </li>
-                    {% endif %}{% endfor %}
+                    <li>
+                        <a href="{{ site.baseurl }}/timeline/">Timeline</a>
+                    </li>
+                    <li>
+                        <a href="{{ site.baseurl }}/lolita/">Lolita</a>
+                    </li>
+                    <li>
+                        <a href="{{ site.baseurl }}/hanfu/">汉服Hanfu</a>
+                    </li>
+                    <li>
+                        <a href="{{ site.baseurl }}/usc/">USC</a>
+                    </li>
+                    <li>
+                        <a href="{{ site.baseurl }}/fashion-portrait/">Fashion Portrait</a>
+                    </li>
+                    <li>
+                        <a href="{{ site.baseurl }}/watercolor/">Watercolor</a>
+                    </li>
+                    <li>
+                        <a href="{{ site.baseurl }}/handcraft/">Handcraft个人手工</a>
+                    </li>
+                    <li>
+                        <a href="{{ site.baseurl }}/about/">About Myself</a>
+                    </li>
+                    <li>
+                        <a href="{{ site.baseurl }}/categories/">Categories</a>
+                    </li>
                 </ul>
             </div>
         </div>

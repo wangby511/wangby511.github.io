@@ -1,0 +1,130 @@
+---
+layout: default
+---
+
+<!-- Page Header -->
+<header class="intro-header" style="background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}'){% if page.header_bg_position %}; background-position: {{ page.header_bg_position }}{% endif %}">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="site-heading">
+                    <h1>{{ page.title }}</h1>
+                    <span class="subheading{% if page.subheading_bold %} subheading-bold{% endif %}">{{ page.description }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Photo Grid Only (Instagram-like 3 per row with spacing, responsive scaling) -->
+<div class="gallery-section">
+    {% assign photo_count = 0 %}
+    {% assign sorted_files = site.static_files | reverse %}
+    <div class="photo-grid-3{% if page.uniform_portrait %} uniform-portrait{% endif %}" id="mainPhotoGrid">
+        {% for file in sorted_files %}
+            {% if file.path contains page.gallery_folder %}
+                {% assign ext = file.extname | downcase %}
+                {% if ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.gif' or ext == '.webp' %}
+                    {% assign photo_count = photo_count | plus: 1 %}
+                    <div class="photo-grid-item" data-index="{{ photo_count }}">
+                        <img src="{{ file.path | prepend: site.baseurl }}" alt="{{ file.basename }}" class="js-gallery-img"{% unless page.portrait_last %} loading="lazy"{% endunless %}>
+                    </div>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% if page.portrait_last %}
+    <div class="photo-grid-3 photo-grid-portrait-tail{% if page.uniform_portrait %} uniform-portrait{% endif %}" id="portraitPhotoGrid" style="display: none;"></div>
+    {% endif %}
+    {% if photo_count == 0 %}
+    <div class="gallery-empty-hint">
+        将照片放入 <code>{{ page.gallery_folder | remove_first: '/' }}</code> 文件夹即可自动按一行三张原图展示。
+    </div>
+    {% endif %}
+</div>
+
+<!-- Full Original Image Lightbox Preview -->
+<div class="photo-lightbox" id="photoLightbox">
+    <button type="button" class="photo-lightbox-close" aria-label="Close">&times;</button>
+    <img src="" alt="Original preview" id="photoLightboxImg">
+</div>
+
+<script>
+(function() {
+    var lightbox = document.getElementById('photoLightbox');
+    var lightboxImg = document.getElementById('photoLightboxImg');
+    if (!lightbox || !lightboxImg) return;
+
+    document.addEventListener('click', function(e) {
+        var target = e.target;
+        if (target && target.classList && target.classList.contains('js-gallery-img')) {
+            lightboxImg.src = target.src;
+            lightbox.classList.add('open');
+        } else if (lightbox.classList.contains('open')) {
+            lightbox.classList.remove('open');
+            lightboxImg.src = '';
+        }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+            lightbox.classList.remove('open');
+            lightboxImg.src = '';
+        }
+    });
+
+    var portraitGrid = document.getElementById('portraitPhotoGrid');
+    var mainGrid = document.getElementById('mainPhotoGrid');
+    if (mainGrid && mainGrid.classList.contains('uniform-portrait')) {
+        Array.prototype.forEach.call(mainGrid.querySelectorAll('.photo-grid-item'), function(item) {
+            var img = item.querySelector('img');
+            if (!img) return;
+            function checkRatio() {
+                if (img.naturalWidth && img.naturalHeight && img.naturalWidth > img.naturalHeight) {
+                    item.classList.add('is-landscape');
+                }
+            }
+            if (img.complete && img.naturalWidth) {
+                checkRatio();
+            } else {
+                img.addEventListener('load', checkRatio);
+            }
+        });
+    }
+    if (portraitGrid && mainGrid) {
+        function placeIfPortrait(item, img) {
+            if (!img.naturalWidth || !img.naturalHeight) return;
+            if (img.naturalHeight > img.naturalWidth && item.parentNode !== portraitGrid) {
+                var idx = parseInt(item.getAttribute('data-index'), 10) || 0;
+                var inserted = false;
+                var existing = portraitGrid.children;
+                for (var i = 0; i < existing.length; i++) {
+                    var curIdx = parseInt(existing[i].getAttribute('data-index'), 10) || 0;
+                    if (idx < curIdx) {
+                        portraitGrid.insertBefore(item, existing[i]);
+                        inserted = true;
+                        break;
+                    }
+                }
+                if (!inserted) {
+                    portraitGrid.appendChild(item);
+                }
+                portraitGrid.style.display = 'grid';
+            }
+        }
+
+        var items = Array.prototype.slice.call(mainGrid.querySelectorAll('.photo-grid-item'));
+        items.forEach(function(item) {
+            var img = item.querySelector('img');
+            if (!img) return;
+            if (img.complete && img.naturalWidth) {
+                placeIfPortrait(item, img);
+            } else {
+                img.addEventListener('load', function() {
+                    placeIfPortrait(item, img);
+                });
+            }
+        });
+    }
+})();
+</script>

@@ -1,0 +1,118 @@
+---
+title: "Timeline"
+layout: default
+description: "Notes & Moments"
+header-img: "images/background/post-bg-2015.jpg"
+permalink: /timeline/
+---
+
+<!-- Page Header -->
+<header class="intro-header" style="background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}')">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="site-heading">
+                    <h1>{{ page.title }}</h1>
+                    <span class="subheading">{{ page.description }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<div class="container">
+    <div class="row">
+        <div class="col-lg-10 col-lg-offset-1 col-md-10 col-md-offset-1">
+            {% assign entries = site.timeline | sort: 'date' | reverse %}
+            {% if entries.size > 0 %}
+            <div class="timeline-wrapper">
+                {% assign prev_year = "" %}
+                {% assign prev_ym = "" %}
+                {% for entry in entries %}
+                    {% assign cur_year = entry.date | date: "%Y" %}
+                    {% assign cur_month = entry.date | date: "%-m" %}
+                    {% assign cur_ym = entry.date | date: "%Y-%m" %}
+                    <div class="timeline-row">
+                        <!-- Left of timeline: Year -->
+                        <div class="timeline-year">
+                            {% if cur_year != prev_year %}
+                                {{ cur_year }}年
+                            {% endif %}
+                        </div>
+
+                        <!-- Vertical progress bar & node -->
+                        <div class="timeline-axis">
+                            <span class="timeline-node"></span>
+                        </div>
+
+                        <!-- Right of timeline: Month -->
+                        <div class="timeline-month">
+                            {% if cur_ym != prev_ym %}
+                                {{ cur_month }}月
+                            {% endif %}
+                        </div>
+
+                        <!-- Right content card: exact Day, border only, empty fill -->
+                        <div class="timeline-card">
+                            <div class="timeline-card-header">
+                                <span class="timeline-card-date">{{ entry.date | date: "%Y-%m-%d" }}</span>
+                                {% if entry.heading %}
+                                <h4 class="timeline-card-title">{{ entry.heading }}</h4>
+                                {% endif %}
+                            </div>
+                            <div class="timeline-card-body">
+                                {{ entry.content }}
+                            </div>
+                            {% if entry.images %}
+                            <div class="timeline-photos">
+                                {% for img_path in entry.images %}
+                                <img src="{{ img_path | prepend: site.baseurl }}" alt="Timeline photo" class="js-lightbox-img" loading="lazy">
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% assign prev_year = cur_year %}
+                    {% assign prev_ym = cur_ym %}
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="gallery-empty-hint">
+                暂无日记内容，可在 <code>_timeline/</code> 目录下新建 <code>YYYY-MM-DD-xxx.md</code> 添加随笔或照片（照片放入 <code>images/timeline/</code>）。
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox for timeline photos -->
+<div class="photo-lightbox" id="photoLightbox">
+    <img src="" alt="Full size preview" id="photoLightboxImg">
+</div>
+
+<script>
+(function() {
+    var lightbox = document.getElementById('photoLightbox');
+    var lightboxImg = document.getElementById('photoLightboxImg');
+    if (!lightbox || !lightboxImg) return;
+
+    document.addEventListener('click', function(e) {
+        var target = e.target;
+        if (target && target.tagName === 'IMG' && (target.classList.contains('js-lightbox-img') || target.closest('.timeline-card-body'))) {
+            lightboxImg.src = target.src;
+            lightbox.classList.add('open');
+        } else if (lightbox.classList.contains('open')) {
+            lightbox.classList.remove('open');
+            lightboxImg.src = '';
+        }
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+            lightbox.classList.remove('open');
+            lightboxImg.src = '';
+        }
+    });
+})();
+</script>

@@ -3,7 +3,7 @@ layout:     post
 title:      New System Design
 date:       2021-10-29
 author:     wangby511
-header-img: img/post-bg-xbly1.jpeg
+header-img: images/background/post-bg-xbly1.jpeg
 catalog: true
 tags:
     - System Design

@@ -3,7 +3,7 @@ layout:     post
 title:      System Design - Twitter Search
 date:       2021-12-06
 author:     wangby511
-header-img: img/post-bg-coffee.jpeg
+header-img: images/background/post-bg-coffee.jpeg
 catalog: true
 tags:
     - System Design

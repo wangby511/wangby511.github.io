@@ -4,7 +4,7 @@ title:      Old System Design Knowledge
 subtitle:   Old System Design Knowledge
 date:       2019-01-27
 author:     wangby511
-header-img: img/post-bg-xbly2.jpg
+header-img: images/background/post-bg-xbly2.jpg
 catalog: true
 tags:
     - System Design
@@ -123,10 +123,10 @@ ChunkServer02, free space = 50%, free bandwidth = 21%
 当副本过度繁忙，复制到更多ChunkServer，基于ChunkServer的硬盘和带宽利用率来选择.
 
 #### 读操作
-![](https://raw.githubusercontent.com/wangby511/wangby511.github.io/master/images/2019-01-28.12.08.56.png)
+![](/images/system%20design/2019-01-28.12.08.56.png)
 
 #### 写操作
-![](https://raw.githubusercontent.com/wangby511/wangby511.github.io/master/images/2019-01-28.12.09.09.png)
+![](/images/system%20design/2019-01-28.12.09.09.png)
 
 Reference: https://www.bittiger.io/classpage/QPQAy2DFkqLwHBS4K
 
